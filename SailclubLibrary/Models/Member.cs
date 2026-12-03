@@ -5,7 +5,7 @@ using SailclubLibrary.Interfaces;
 
 namespace SailclubLibrary.Models
 {
-    internal class Member : IMember
+    public class Member : IMember
     {
         private static int counter = 1;
         public string Name { get; set; }
@@ -24,6 +24,10 @@ namespace SailclubLibrary.Models
             City = city;
             BoatSpace = boatSpace;
             Id = counter++;
+        }
+        public override string ToString()
+        {
+            return $"Id: {Id} Name: {Name} Mobile: {Mobile} Mail: {Mail} City: {City} Boat Space: {BoatSpace}";
         }
     }
 }
