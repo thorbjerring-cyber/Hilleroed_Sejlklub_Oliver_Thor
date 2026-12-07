@@ -16,6 +16,8 @@ namespace SailclubLibrary.Models
         public string Mail { get; set; }
         public string City { get; set; }
         public string BoatSpace { get; set; }
+        public int AmountOfBookings { get; set; }
+
         public Member(string name, string mobile, string mail, string city, string boatSpace)
         {
             Name = name;
@@ -24,6 +26,7 @@ namespace SailclubLibrary.Models
             City = city;
             BoatSpace = boatSpace;
             Id = counter++;
+            AmountOfBookings = 0;
         }
         public override string ToString()
         {

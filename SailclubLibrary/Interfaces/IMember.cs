@@ -14,6 +14,7 @@ namespace SailclubLibrary.Interfaces
         string City { get; set; }
 
         string BoatSpace { get; set; }
+        int AmountOfBookings { get; set; }
         string ToString();
     }
 }
