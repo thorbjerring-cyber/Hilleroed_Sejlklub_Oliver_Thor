@@ -11,7 +11,7 @@ namespace SailclubLibrary.Services
         private List<IBoat> _boatList;
         public BoatRepository()
         {
-            
+            _boatList = new List<IBoat>();
         }
 
         public int Count { get; }
