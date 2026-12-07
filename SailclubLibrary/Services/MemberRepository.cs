@@ -5,17 +5,17 @@ using System.Text;
 
 namespace SailclubLibrary.Services
 {
-    internal class MemberRepository : IMemberRepository
+    public class MemberRepository : IMemberRepository
     {
-        private Dictionary<string,IMember> _MemberDictionary;
+        private Dictionary<string,IMember> _memberDictionary;
 
         public MemberRepository()
         {
-            _MemberDictionary = new Dictionary<string, IMember>();
+            _memberDictionary = new Dictionary<string, IMember>();
         }
         public int Count
         {
-            get{ return _MemberDictionary.Count; }
+            get{ return _memberDictionary.Count; }
         }
 
 
@@ -23,18 +23,18 @@ namespace SailclubLibrary.Services
         {
             if (GetMemberByMobile != null)
             {
-                _MemberDictionary.Add(member.Mobile, member);
+                _memberDictionary.Add(member.Mobile, member);
             }
         }
 
         public List<IMember> GetAll()
         {
-            return new List<IMember>(_MemberDictionary.Values);
+            return _memberDictionary.Values.ToList();
         }
 
         public IMember GetMemberByMobile(string mobile)
         {
-            foreach (IMember member in _MemberDictionary.Values)
+            foreach (IMember member in _memberDictionary.Values)
             {
                 if (member.Mobile == mobile)
                 {
@@ -47,12 +47,12 @@ namespace SailclubLibrary.Services
 
         public IMember GetMemberWithMostBookings() //work in progress
         {
-            return SortByMostBooked()[_MemberDictionary.Count];
+            return SortByMostBooked()[_memberDictionary.Count];
         }
 
         public void PrintAllMembers()
         {
-            foreach (IMember member in _MemberDictionary.Values)
+            foreach (IMember member in _memberDictionary.Values)
             {
                 Console.WriteLine(member);
             }
@@ -60,13 +60,13 @@ namespace SailclubLibrary.Services
 
         public void RemoveMemberByMobile(string mobile)
         {
-            _MemberDictionary.Remove(mobile);
+            _memberDictionary.Remove(mobile);
         }
 
         public List<IMember> SortByMostBooked() //work in progress
         {
-            List<IMember> workingList = new List<IMember>(_MemberDictionary.Values);
-            int n = _MemberDictionary.Count();
+            List<IMember> workingList = new List<IMember>(_memberDictionary.Values);
+            int n = _memberDictionary.Count();
             bool swapped = false;
             foreach (IMember member in workingList)
                 if (swapped == false)
@@ -94,7 +94,7 @@ namespace SailclubLibrary.Services
 
         public void UpdateMemberDetails(string mobile,string mail, string boatSpace, string city, string name)
         {
-            IMember memberToBeUpdated = GetMemberByMobile(mobile);
+            IMember memberToBeUpdated = _memberDictionary[mobile];
             memberToBeUpdated.Mail = mail;
             memberToBeUpdated.BoatSpace = boatSpace;
             memberToBeUpdated.City = city;
