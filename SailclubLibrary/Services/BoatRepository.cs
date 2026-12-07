@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using SailclubLibrary.Exceptions;
 
 namespace SailclubLibrary.Services
 {
@@ -17,22 +18,40 @@ namespace SailclubLibrary.Services
 
         public void AddBoat(IBoat boat)
         {
-            throw new NotImplementedException();
+            if (_boatList.Contains(GetBoatBySailNumber(boat.SailNumber)))
+            {
+                throw new BoatSailNumberExist("This boat already exists");
+            }
+            _boatList.Add(boat);
         }
 
         public List<IBoat> GetAll()
         {
-            throw new NotImplementedException();
+            return new List<IBoat>(_boatList);
         }
 
         public IBoat GetBoatBySailNumber(string sailNumber)
         {
-            throw new NotImplementedException();
+            foreach (IBoat item in _boatList)
+            {
+                if (item.SailNumber == sailNumber)
+                {
+                    return item;
+                }
+            }
+            return null;
         }
 
         public void RemoveBoat(IBoat boat)
         {
-            throw new NotImplementedException();
+            _boatList.Remove(boat);
+        }
+        public void PrintAllBoats()
+        {
+            foreach (IBoat boat in _boatList)
+            {
+                Console.WriteLine(boat);
+            }
         }
     }
 }
