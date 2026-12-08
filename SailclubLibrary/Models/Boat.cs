@@ -8,8 +8,8 @@ namespace SailclubLibrary.Models
     public class Boat: IBoat
     {
         private static int counter = 1;
-        public Boat(string name, string model, string buildYear, string sailNumber, BoatType boatType, string size)
-        {
+        public Boat(string name, string model, string buildYear, string sailNumber, BoatType boatType, string size) 
+        { //poul sagde at det kunne være en god ide at have 2 der arver fra båd, en motorboat og en sailboat. (da det kun er sailboats der har sailnumber blandt andet)
             Id = counter++;
             Name = name;
             Model = model;
