@@ -8,7 +8,7 @@ namespace SailclubLibrary.Services
     public class BookingRepository : IBookingRepository
     {
 
-        List<IBooking> _bookingList;
+        private List<IBooking> _bookingList;
 
         public BookingRepository()
         {
