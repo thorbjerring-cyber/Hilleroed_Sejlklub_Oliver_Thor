@@ -6,6 +6,7 @@ namespace SailclubLibrary.Interfaces
 {
     public interface IMember
     {
+        #region properties
         string Name { get; set; }
         int Id { get; }
         string Mobile { get; set; }
@@ -15,6 +16,11 @@ namespace SailclubLibrary.Interfaces
 
         string BoatSpace { get; set; }
         int AmountOfBookings { get; set; }
+
+        #endregion
+
+        #region methods
         string ToString();
+        #endregion
     }
 }

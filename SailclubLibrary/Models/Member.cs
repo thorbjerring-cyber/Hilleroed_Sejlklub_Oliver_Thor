@@ -8,6 +8,8 @@ namespace SailclubLibrary.Models
     public class Member : IMember
     {
         private static int counter = 1;
+
+        #region properties
         public string Name { get; set; }
 
         public int Id { get; }
@@ -18,6 +20,9 @@ namespace SailclubLibrary.Models
         public string BoatSpace { get; set; }
         public int AmountOfBookings { get; set; }
 
+        #endregion
+
+        #region constructor
         public Member(string name, string mobile, string mail, string city, string boatSpace)
         {
             Name = name;
@@ -28,9 +33,14 @@ namespace SailclubLibrary.Models
             Id = counter++;
             AmountOfBookings = 0;
         }
+
+        #endregion
+
+        #region methods
         public override string ToString()
         {
             return $"Id: {Id} Name: {Name} Mobile: {Mobile} Mail: {Mail} City: {City} Boat Space: {BoatSpace}";
         }
+        #endregion
     }
 }

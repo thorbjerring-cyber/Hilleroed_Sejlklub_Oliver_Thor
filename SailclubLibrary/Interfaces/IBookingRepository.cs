@@ -6,6 +6,7 @@ namespace SailclubLibrary.Interfaces
 {
     public interface IBookingRepository
     {
+        #region methods
         List<IBooking> GetAll();
 
         void PrintAll();
@@ -27,6 +28,7 @@ namespace SailclubLibrary.Interfaces
         void RemoveBookingByBooking(IBooking booking);
 
         void UpdateBookingByBooking(IBooking oldBooking, IBooking newBooking);
+        #endregion
 
 
 

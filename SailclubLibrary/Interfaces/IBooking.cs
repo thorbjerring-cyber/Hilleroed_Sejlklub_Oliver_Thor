@@ -6,7 +6,7 @@ namespace SailclubLibrary.Interfaces
 {
     public interface IBooking
     {
-
+        #region properties
         IMember Member { get; set; }
         IBoat Boat { get; set; }
 
@@ -23,5 +23,6 @@ namespace SailclubLibrary.Interfaces
         bool IsEnded { get;  }
 
         int BookingId { get; }
+        #endregion
     }
 }

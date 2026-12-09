@@ -7,17 +7,26 @@ namespace SailclubLibrary.Services
 {
     public class MemberRepository : IMemberRepository
     {
+        #region instance fields
         private Dictionary<string,IMember> _memberDictionary;
+        #endregion
 
+        #region constructor
         public MemberRepository()
         {
             _memberDictionary = new Dictionary<string, IMember>();
         }
+
+        #endregion
+
+        #region properties
         public int Count
         {
             get{ return _memberDictionary.Count; }
         }
+        #endregion
 
+        #region methods
 
         public void AddMember(IMember member)
         {
@@ -43,6 +52,11 @@ namespace SailclubLibrary.Services
                 
             }
             return null;
+        }
+
+        public List<IMember> GetMembersWithMostBookings()
+        {
+            throw new NotImplementedException();
         }
 
         public void PrintAllMembers()
@@ -96,5 +110,6 @@ namespace SailclubLibrary.Services
             memberToBeUpdated.Name = name;
 
         }
+        #endregion
     }
 }

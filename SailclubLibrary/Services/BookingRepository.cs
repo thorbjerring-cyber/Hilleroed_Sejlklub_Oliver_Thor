@@ -7,13 +7,20 @@ namespace SailclubLibrary.Services
 {
     public class BookingRepository : IBookingRepository
     {
-
+        #region instance fields
         private List<IBooking> _bookingList;
+        #endregion
 
+
+        #region constructor
         public BookingRepository()
         {
             _bookingList = new List<IBooking>();
         }
+        #endregion
+
+
+        #region
 
         public void AddBooking(IBooking booking)
         {
@@ -146,5 +153,6 @@ namespace SailclubLibrary.Services
                 //måske kan der være noget man ikke skal kunne ændre på den gamle booking?
             }
         }
+        #endregion
     }
 }

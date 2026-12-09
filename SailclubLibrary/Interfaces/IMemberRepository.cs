@@ -7,8 +7,12 @@ namespace SailclubLibrary.Interfaces
     public interface IMemberRepository
     {
 
-
+        #region properties
         public int Count { get; }
+
+        #endregion
+
+        #region methods
         List<IMember> GetAll();
         IMember GetMemberByMobile(string mobile);
         void AddMember(IMember member);
@@ -17,6 +21,7 @@ namespace SailclubLibrary.Interfaces
         void UpdateMemberDetails(string mobile, string mail, string boatSpace, string city, string name);
         List<IMember> SortByMostBooked();
         List<IMember> GetMembersWithMostBookings();
+        #endregion
 
     }
 }

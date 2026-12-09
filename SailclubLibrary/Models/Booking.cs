@@ -8,7 +8,15 @@ namespace SailclubLibrary.Models
 {
     public class Booking : IBooking
     {
+
+
+      
+
         private static int idCounter = 1;
+
+
+
+        #region constructor
         public Booking(IMember member, IBoat boat, string destination, int startDay, int startHour, int endDay, int endHour)
         {
             Member = member;
@@ -24,8 +32,11 @@ namespace SailclubLibrary.Models
             boat.AmountOfBookings++;
             
         }
-        public int BookingId { get; }
 
+        #endregion
+
+        #region properties
+        public int BookingId { get; }
         public IMember Member { get; set; }
         public IBoat Boat { get ; set ; }
         public string Destination { get ; set; }
@@ -81,10 +92,14 @@ namespace SailclubLibrary.Models
         }
         public bool Concluded { get; set; }
 
+        #endregion
+
+        #region methods
         public override string ToString()
         {
             return $"Id : {BookingId}, Concluded : {Concluded}, Member : {Member}, Boat {Boat}, Destination {Destination}, StartTime : {TimeStart}, EndTime : {TimeEnd}, IsActive : {IsActive}, IsExpired : {IsExpired}, IsUpcoming {IsUpcoming}, IsEnded : {IsEnded}";
         }
+        #endregion
 
     }
 }
