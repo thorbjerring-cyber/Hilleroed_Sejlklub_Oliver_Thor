@@ -20,7 +20,7 @@ namespace SailclubLibrary.Services
         #endregion
 
 
-        #region
+        #region methods
 
         public void AddBooking(IBooking booking)
         {
