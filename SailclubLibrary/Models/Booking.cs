@@ -33,9 +33,9 @@ namespace SailclubLibrary.Models
             
         }
 
-        #endregion
+        #endregion 
 
-        #region properties
+        #region properties //nogle grasp kriterier kan komme ind over her
         public int BookingId { get; }
         public IMember Member { get; set; }
         public IBoat Boat { get ; set ; }
@@ -92,7 +92,7 @@ namespace SailclubLibrary.Models
         }
         public bool Concluded { get; set; }
 
-        #endregion
+        #endregion  
 
         #region methods
         public override string ToString()
