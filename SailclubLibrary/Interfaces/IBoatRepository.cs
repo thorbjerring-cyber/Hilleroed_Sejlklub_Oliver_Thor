@@ -12,5 +12,11 @@ namespace SailclubLibrary.Interfaces
         IBoat GetBoatBySailNumber(string sailNumber);
         void RemoveBoat(IBoat boat);
         void PrintAllBoats();
+
+        void UpdateBoat(IBoat oldBoat, IBoat newBoat);
+
+
+        List<IMember> SortByMostBooked();
+        List<IMember> GetBoatsWithMostBookings();
     }
 }

@@ -86,6 +86,14 @@ Console.WriteLine();
 mr1.UpdateMemberDetails(m2.Mobile, "blbla", "D30", "Hellerup", "Søren");
 mr1.PrintAllMembers();
 
+//Skalbelse af boatrepo
+
+IBoatRepository br1 = new BoatRepository();
+
+br1.AddBoat(b1);
+br1.AddBoat(b2);
+br1.AddBoat(b3);
+
 //test af skabelse af booking og udskrivning
 
 Console.WriteLine();
@@ -107,7 +115,7 @@ bor1.AddBooking(bo1);
 bor1.PrintAll();
 
 //Udskrivning 
-//test af udskrivning af grupperinger af bookings, (ser ud til at bo1 er upcoming selvom startdagen er den 11???)
+//test af udskrivning af grupperinger af bookings
 
 Console.WriteLine();
 Console.WriteLine();
@@ -134,4 +142,48 @@ Console.WriteLine("expired bookings");
 foreach (IBooking booking in bor1.GetExpired())  //dont repeat yourself, kan sikkert gøres meget kortere
 {
     Console.WriteLine(booking);
+}
+
+//test af amountofbookingsproperty på boat og member
+
+Console.WriteLine();
+Console.WriteLine();
+
+Console.WriteLine(b1.AmountOfBookings);
+Console.WriteLine(m1.AmountOfBookings);
+Console.WriteLine(b2.AmountOfBookings);
+
+//update boat test
+
+Console.WriteLine();
+Console.WriteLine();
+
+Console.WriteLine("gamle båd");
+Console.WriteLine(b1);
+
+Console.WriteLine("nye båd");
+Console.WriteLine(b2);
+
+//br1.UpdateBoat(b1, new Boat("Nem","blabla","123","123",BoatType.OptimistDinghy,"2323"));
+br1.UpdateBoat(b1, new Boat("Nem", "blabla", "123", "123", BoatType.OptimistDinghy, "2323"));
+
+Console.WriteLine("alle både. ");
+br1.PrintAllBoats();
+
+//test af sortering på memberrepo list printes med mest booked
+
+Console.WriteLine();
+Console.WriteLine();
+
+mr1.AddMember(m1);
+
+IBooking b4 = new Booking(m2, b1, "syd", 21, 1, 28, 3);
+IBooking b5 = new Booking(m2, b3, "syd", 10, 1, 13, 3);
+IBooking b6 = new Booking(m3, b3, "syd", 5, 1, 8, 3);
+
+List<IMember> sortedList = mr1.SortByMostBooked();
+
+foreach (IMember member in sortedList)
+{
+    Console.WriteLine(member.AmountOfBookings);
 }

@@ -45,11 +45,6 @@ namespace SailclubLibrary.Services
             return null;
         }
 
-        public IMember GetMemberWithMostBookings() //work in progress
-        {
-            return SortByMostBooked()[_memberDictionary.Count];
-        }
-
         public void PrintAllMembers()
         {
             foreach (IMember member in _memberDictionary.Values)

@@ -20,6 +20,8 @@ namespace SailclubLibrary.Models
             //måske skal man have en exception hvis man laver en end time der er før starttime eller hvis booking tidsrummet ender med at være for småt eller sådan noget
             BookingId = idCounter++;
 
+            member.AmountOfBookings++;
+            boat.AmountOfBookings++;
             
         }
         public int BookingId { get; }

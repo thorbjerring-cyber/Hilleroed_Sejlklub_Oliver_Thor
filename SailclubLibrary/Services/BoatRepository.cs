@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using SailclubLibrary.Exceptions;
+using SailclubLibrary.Models;
 
 namespace SailclubLibrary.Services
 {
@@ -52,6 +53,26 @@ namespace SailclubLibrary.Services
             {
                 Console.WriteLine(boat);
             }
+        }
+
+        public void UpdateBoat(IBoat oldBoat, IBoat newBoat)
+        {
+          
+            newBoat.Id = oldBoat.Id;
+
+            _boatList[_boatList.IndexOf(oldBoat)] = newBoat;
+            //_boatList[_boatList.IndexOf(oldBoat)].Id = keepId;
+            
+        }
+
+        public List<IMember> SortByMostBooked()
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<IMember> GetBoatsWithMostBookings()
+        {
+            throw new NotImplementedException();
         }
     }
 }

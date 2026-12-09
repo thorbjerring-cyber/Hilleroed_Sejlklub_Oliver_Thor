@@ -16,8 +16,7 @@ namespace SailclubLibrary.Interfaces
         void PrintAllMembers();
         void UpdateMemberDetails(string mobile, string mail, string boatSpace, string city, string name);
         List<IMember> SortByMostBooked();
-        IMember GetMemberWithMostBookings();
+        List<IMember> GetMembersWithMostBookings();
 
-        
     }
 }
