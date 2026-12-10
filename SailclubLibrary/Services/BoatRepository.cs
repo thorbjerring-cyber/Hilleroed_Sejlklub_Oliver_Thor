@@ -24,8 +24,11 @@ namespace SailclubLibrary.Services
 
         #region properties
 
-        public int Count { get; }
-
+        public int Count
+        {
+            get { return _boatList.Count; }
+        }
+       
         #endregion
 
         #region methods
