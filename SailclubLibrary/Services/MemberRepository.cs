@@ -72,33 +72,54 @@ namespace SailclubLibrary.Services
             _memberDictionary.Remove(mobile);
         }
 
-        public List<IMember> SortByMostBooked() //work in progress
+        public List<int> GetBookingAmountsSorted() //work in progress
         {
-            List<IMember> workingList = new List<IMember>(_memberDictionary.Values);
-            int n = _memberDictionary.Count();
-            bool swapped = false;
-            foreach (IMember member in workingList)
-                if (swapped == false)
+            List<int> workingList = new List<int>();
+            foreach (IMember member in _memberDictionary.Values)
+            {
+                workingList.Add(member.AmountOfBookings);
+            }
+            int n = workingList.Count;
+            bool swapping = true;
+
+
+                while (swapping == true)
                 {
-
-                    for (int i = 0; i < n - 2; i++)
+                    for (int i = 0; i < n - 1; i++)
                     {
-
-
-
-                        if (workingList[i].AmountOfBookings > workingList[i + 1].AmountOfBookings)
+                        if (workingList[i] > workingList[i + 1])
                         {
-                            int holder = workingList[i].AmountOfBookings;
-                            workingList[i].AmountOfBookings = workingList[i + 1].AmountOfBookings;
-                            workingList[i + 1].AmountOfBookings = holder;
-                            swapped = true;
+                            int holder = workingList[i + 1];
+                            workingList[i + 1] = workingList[i];
+                            workingList[i] = holder;
+                            swapping = true;
+                        
                         }
+                    else swapping = false;
 
-
-
+                    
                     }
                 }
+
             return workingList;
+
+
+
+
+        }
+
+        public List<IMember> GetMembersByBookingAmounts(int bookingAmount)
+        {
+            List<IMember> toBeReturned = new List<IMember>();
+
+            foreach (IMember member in _memberDictionary.Values)
+            {
+                if (member.AmountOfBookings == bookingAmount)
+                {
+                    toBeReturned.Add(member);
+                }
+            }
+            return toBeReturned;
         }
 
         public void UpdateMemberDetails(string mobile,string mail, string boatSpace, string city, string name)
@@ -110,6 +131,15 @@ namespace SailclubLibrary.Services
             memberToBeUpdated.Name = name;
 
         }
+
+
+
+
+
+
+
+
+
         #endregion
     }
 }

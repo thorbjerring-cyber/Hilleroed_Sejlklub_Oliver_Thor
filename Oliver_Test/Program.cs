@@ -177,13 +177,30 @@ Console.WriteLine();
 
 mr1.AddMember(m1);
 
-IBooking b4 = new Booking(m2, b1, "syd", 21, 1, 28, 3);
-IBooking b5 = new Booking(m2, b3, "syd", 10, 1, 13, 3);
-IBooking b6 = new Booking(m3, b3, "syd", 5, 1, 8, 3);
+IBooking b4 = new Booking(m1, b1, "syd", 21, 1, 28, 3);
+IBooking b5 = new Booking(m1, b3, "syd", 10, 1, 13, 3);
+IBooking b6 = new Booking(m1, b3, "syd", 5, 1, 8, 3);
+IBooking b7 = new Booking(m3, b1, "syd", 5, 1, 8, 3);
 
-List<IMember> sortedList = mr1.SortByMostBooked();
 
-foreach (IMember member in sortedList)
+//sorteret liste test
+
+Console.WriteLine();
+Console.WriteLine();
+
+List<int> sortedList = mr1.GetBookingAmountsSorted();
+
+foreach (int number in sortedList)
 {
-    Console.WriteLine(member.AmountOfBookings);
+    Console.WriteLine(number);
+}
+
+// test af find personer med specifikt antal bookings
+
+Console.WriteLine();
+Console.WriteLine();
+
+foreach (IMember member in mr1.GetMembersByBookingAmounts(4))
+{
+    Console.WriteLine(member);
 }

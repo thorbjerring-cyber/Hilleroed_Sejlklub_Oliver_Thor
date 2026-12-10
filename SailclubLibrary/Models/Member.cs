@@ -39,7 +39,7 @@ namespace SailclubLibrary.Models
         #region methods
         public override string ToString()
         {
-            return $"Id: {Id} Name: {Name} Mobile: {Mobile} Mail: {Mail} City: {City} Boat Space: {BoatSpace}";
+            return $"Id: {Id} Amount of bookings {AmountOfBookings} Name: {Name} Mobile: {Mobile} Mail: {Mail} City: {City} Boat Space: {BoatSpace}";
         }
         #endregion
     }

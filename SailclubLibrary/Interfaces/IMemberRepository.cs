@@ -19,8 +19,8 @@ namespace SailclubLibrary.Interfaces
         void RemoveMemberByMobile(string mobile);
         void PrintAllMembers();
         void UpdateMemberDetails(string mobile, string mail, string boatSpace, string city, string name);
-        List<IMember> SortByMostBooked();
-        List<IMember> GetMembersWithMostBookings();
+        List<IMember> GetMembersByBookingAmounts(int bookingAmount);
+        List<int> GetBookingAmountsSorted();
         #endregion
 
     }

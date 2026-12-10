@@ -78,14 +78,53 @@ namespace SailclubLibrary.Services
             
         }
 
-        public List<IMember> SortByMostBooked()
+
+        public List<int> GetBookingAmountsSorted()
         {
-            throw new NotImplementedException();
+            List<int> workingList = new List<int>();
+            foreach (IMember boat in _boatList)
+            {
+                workingList.Add(boat.AmountOfBookings);
+            }
+            int n = workingList.Count;
+            bool swapping = true;
+
+
+            while (swapping == true)
+            {
+                for (int i = 0; i < n - 1; i++)
+                {
+                    if (workingList[i] > workingList[i + 1])
+                    {
+                        int holder = workingList[i + 1];
+                        workingList[i + 1] = workingList[i];
+                        workingList[i] = holder;
+                        swapping = true;
+
+                    }
+                    else swapping = false;
+
+
+                }
+            }
+
+            return workingList;
+
+
         }
 
-        public List<IMember> GetBoatsWithMostBookings()
+        public List<IMember> GetMembersByBookingAmounts(int bookingAmount)
         {
-            throw new NotImplementedException();
+            List<IMember> toBeReturned = new List<IMember>();
+
+            foreach (IMember boat in _boatList)
+            {
+                if (boat.AmountOfBookings == bookingAmount)
+                {
+                    toBeReturned.Add(boat);
+                }
+            }
+            return toBeReturned;
         }
         #endregion
     }

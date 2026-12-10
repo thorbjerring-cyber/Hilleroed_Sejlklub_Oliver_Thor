@@ -20,8 +20,8 @@ namespace SailclubLibrary.Interfaces
         void UpdateBoat(IBoat oldBoat, IBoat newBoat);
 
 
-        List<IMember> SortByMostBooked();
-        List<IMember> GetBoatsWithMostBookings();
+        List<int> GetBookingAmountsSorted();
+        List<IMember> GetMembersByBookingAmounts(int bookingAmount);
         #endregion
     }
 }
