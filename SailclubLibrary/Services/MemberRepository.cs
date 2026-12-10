@@ -108,7 +108,7 @@ namespace SailclubLibrary.Services
 
         }
 
-        public List<IMember> GetMembersByBookingAmounts(int bookingAmount)
+        public List<IMember> GetMembersByBookingAmount(int bookingAmount)
         {
             List<IMember> toBeReturned = new List<IMember>();
 

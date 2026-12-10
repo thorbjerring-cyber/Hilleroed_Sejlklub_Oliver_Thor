@@ -200,7 +200,7 @@ foreach (int number in sortedList)
 Console.WriteLine();
 Console.WriteLine();
 
-foreach (IMember member in mr1.GetMembersByBookingAmounts(4))
+foreach (IMember member in mr1.GetMembersByBookingAmount(4))
 {
     Console.WriteLine(member);
 }

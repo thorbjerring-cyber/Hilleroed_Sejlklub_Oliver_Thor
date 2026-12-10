@@ -21,7 +21,7 @@ namespace SailclubLibrary.Interfaces
 
 
         List<int> GetBookingAmountsSorted();
-        List<IMember> GetMembersByBookingAmounts(int bookingAmount);
+        List<IMember> GetMembersByBookingAmount(int bookingAmount);
         #endregion
     }
 }
