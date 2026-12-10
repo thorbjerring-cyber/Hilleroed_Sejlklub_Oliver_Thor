@@ -82,7 +82,7 @@ namespace SailclubLibrary.Services
         public List<int> GetBookingAmountsSorted()
         {
             List<int> workingList = new List<int>();
-            foreach (IMember boat in _boatList)
+            foreach (IBoat boat in _boatList)
             {
                 workingList.Add(boat.AmountOfBookings);
             }
@@ -113,11 +113,11 @@ namespace SailclubLibrary.Services
 
         }
 
-        public List<IMember> GetMembersByBookingAmount(int bookingAmount)
+        public List<IBoat> GetMembersByBookingAmount(int bookingAmount)
         {
-            List<IMember> toBeReturned = new List<IMember>();
+            List<IBoat> toBeReturned = new List<IBoat>();
 
-            foreach (IMember boat in _boatList)
+            foreach (IBoat boat in _boatList)
             {
                 if (boat.AmountOfBookings == bookingAmount)
                 {
