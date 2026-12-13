@@ -6,7 +6,7 @@ using System.Text;
 
 namespace SailclubLibrary.Models
 {
-    public class Event : IEvent
+    public class Event : IEvent //hører en event til i models? går vi ud fra
     {
 
         List<IMember> _RegisteredMembers;
@@ -65,12 +65,12 @@ namespace SailclubLibrary.Models
 
         private string MemberNames()
         {
-            string MembersString = "";
+            string membersString = "";
             foreach (IMember member in _RegisteredMembers)
             {
-                MembersString = MembersString + member.Name +", ";
+                membersString = membersString + member.Name +", ";
             }
-            return MembersString;
+            return membersString;
         }
 
         public override string ToString()
