@@ -1,0 +1,81 @@
+﻿using SailclubLibrary.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
+using System.Text;
+
+namespace SailclubLibrary.Models
+{
+    public class Event : IEvent
+    {
+
+        List<IMember> _RegisteredMembers;
+        public Event(string name, string description, string location, int startMonth, int startDay, int startHour, int timeSpanInHours, int timeSpanInMinutes)
+        {
+            Name = name;
+            Location = location;
+            Description = description;
+
+            TimeStart = new DateTime(DateTime.Now.Year, startMonth,startDay, startHour, 0, 0);  //der kan også være noget omkring årstallet
+            //giver fejl hvis tider der ikke er i dato format er givet. f.eks. 25 timer
+
+            TimeEnd = TimeStart.AddHours(timeSpanInHours);
+            TimeEnd = TimeStart.AddMinutes(timeSpanInMinutes);
+            //en lidt smartere måde at gøre det på end i booking
+            //DateTime klassen er en struct 
+            //A struct is a value type that holds its data directly in the instance,
+            //rather than through a reference to an object on the heap. When you assign ...
+            //derfor kan man side TimeEnd = TimeStart
+
+            _RegisteredMembers = new List<IMember>();
+        }
+        public string Name { get; set ; }
+        public string Description { get; set; }
+        public string Location { get; set ; }
+        public DateTime TimeStart { get ; set ; }
+        public DateTime TimeEnd { get ; set; }
+
+        public List<IMember> RegisteredMembers
+        {
+            get { return _RegisteredMembers; }
+        }
+
+        public void AddMemberToEvent(IMember member)
+        {
+            if (MemberExist(member) == false)
+            {
+                _RegisteredMembers.Add(member);
+            }
+        }
+        public void RemoveMemberFromEvent(IMember member)
+        {
+            _RegisteredMembers.Remove(member);
+        }
+        public bool MemberExist(IMember member)
+        {
+            foreach (IMember existingMember in _RegisteredMembers)
+            {
+                if (existingMember.Mobile == member.Mobile)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private string MemberNames()
+        {
+            string MembersString = "";
+            foreach (IMember member in _RegisteredMembers)
+            {
+                MembersString = MembersString + member.Name +", ";
+            }
+            return MembersString;
+        }
+
+        public override string ToString()
+        {
+            return $"Name : {Name}, Description : {Description}, Location : {Location}, Date start : {TimeStart}, Date end : {TimeEnd} Members : {MemberNames()}";
+        }
+    }
+}

@@ -204,3 +204,20 @@ foreach (IMember member in mr1.GetMembersByBookingAmount(4))
 {
     Console.WriteLine(member);
 }
+
+// test af event og skabelse af event
+
+Console.WriteLine();
+Console.WriteLine();
+IEvent e1 = new Event("Grillaften", "sommergrill med sponsorerede slagter grillpølser, 50kr entre", "Klubhuset", 5, 3, 23, 3,0); //man kan ikke skrive 25 da det ikke er en gyldig dato tid
+Console.WriteLine(e1);
+
+// test af tilføjelse af members til event og udskrivning.
+// måske er det ikke smart at event også skal stå for member håndtering?
+Console.WriteLine();
+Console.WriteLine();
+
+e1.AddMemberToEvent(m1);
+e1.AddMemberToEvent(m2);
+
+Console.WriteLine(e1);
