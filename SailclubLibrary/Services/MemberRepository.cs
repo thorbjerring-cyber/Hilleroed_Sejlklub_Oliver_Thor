@@ -72,7 +72,7 @@ namespace SailclubLibrary.Services
             _memberDictionary.Remove(mobile);
         }
 
-        public List<int> GetBookingAmountsSorted() //work in progress
+        public List<int> GetBookingAmountsSorted() 
         {
             List<int> workingList = new List<int>();
             foreach (IMember member in _memberDictionary.Values)
@@ -108,7 +108,7 @@ namespace SailclubLibrary.Services
 
         }
 
-        public List<IMember> GetMembersByBookingAmounts(int bookingAmount)
+        public List<IMember> GetMembersByBookingAmount(int bookingAmount)
         {
             List<IMember> toBeReturned = new List<IMember>();
 
