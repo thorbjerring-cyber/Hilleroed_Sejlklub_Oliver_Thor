@@ -24,7 +24,7 @@ namespace SailclubLibrary.Services
 
         #region properties
 
-        public int Count { get; }
+        public int Count { get { return _boatList.Count; } }
 
         #endregion
 
@@ -32,9 +32,13 @@ namespace SailclubLibrary.Services
 
         public void AddBoat(IBoat boat)
         {
-            if (_boatList.Contains(GetBoatBySailNumber(boat.SailNumber)))
+            foreach(IBoat boatElement in _boatList)
             {
-                throw new BoatSailNumberExist("This boat already exists");
+                if (boatElement.BoatName == boat.BoatName)
+                {
+                    throw new BoatNameExist("This boat already exists");
+                }
+                
             }
             _boatList.Add(boat);
         }
@@ -46,7 +50,7 @@ namespace SailclubLibrary.Services
 
         public IBoat GetBoatBySailNumber(string sailNumber)
         {
-            foreach (IBoat item in _boatList)
+            foreach (SailBoat item in _boatList)
             {
                 if (item.SailNumber == sailNumber)
                 {
@@ -75,7 +79,7 @@ namespace SailclubLibrary.Services
 
             _boatList[_boatList.IndexOf(oldBoat)] = newBoat;
             //_boatList[_boatList.IndexOf(oldBoat)].Id = keepId;
-            
+            //teste igennem
         }
 
 
