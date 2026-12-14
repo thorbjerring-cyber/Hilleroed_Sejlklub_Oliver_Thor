@@ -14,6 +14,7 @@ BoatType snipe = catalog.GetBoatType("Snipe");
 BoatType longKeeledMotorailer = catalog.GetBoatType("Long-Keeled-Motorsailer");
 
 
+
 IMember m1 = new Member("Oliver", "12121212", "oliver@zealand.dk", "Roskilde", "4A");
 Console.WriteLine(m1);
 
