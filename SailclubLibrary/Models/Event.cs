@@ -40,6 +40,43 @@ namespace SailclubLibrary.Models
             get { return _registeredMembers; }
         }
 
+        public bool IsUpcoming
+        {
+            get
+            {
+                if (DateTime.Compare(DateTime.Now, TimeStart) < 0)
+                {
+                    return true;
+                }
+
+                return false;
+            }
+        }
+
+        public bool IsActive
+        {
+            get
+            {
+                if (DateTime.Compare(DateTime.Now, TimeStart) > 0 && DateTime.Compare(DateTime.Now,TimeEnd) < 0)
+                {
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        public bool IsOld
+        {
+            get
+            {
+                if (DateTime.Compare(DateTime.Now, TimeEnd) > 0 )
+
+                {
+                    return true;
+                }
+                return false;
+            }
+        }
         public void AddMemberToEvent(IMember member)
         {
             if (MemberExist(member) == false)
@@ -75,7 +112,9 @@ namespace SailclubLibrary.Models
 
         public override string ToString()
         {
-            return $"Name : {Name}, Description : {Description}, Location : {Location}, Date start : {TimeStart}, Date end : {TimeEnd} Members : {MemberNames()}";
+            return $"Name : {Name}, Description : {Description}, Location : {Location}, Date start : {TimeStart}, Date end : {TimeEnd} Members : {MemberNames()} IsUpcoming : {IsUpcoming}, IsActive : {IsActive}, IsOld : {IsOld}, ";
         }
+
+
     }
 }

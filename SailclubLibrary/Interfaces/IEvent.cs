@@ -7,19 +7,22 @@ namespace SailclubLibrary.Interfaces
     public interface IEvent
     {
 
-        public string Name { get; set; }
-        public string Description { get; set; }
-        public string Location { get; set; }
-        public DateTime TimeStart { get; set; }
-        public DateTime TimeEnd { get; set; }
-        public List<IMember> RegisteredMembers { get; } //er det godt at Event sørger for member management?
+        string Name { get; set; }
+        string Description { get; set; }
+        string Location { get; set; }
+        DateTime TimeStart { get; set; }
+        DateTime TimeEnd { get; set; }
+        List<IMember> RegisteredMembers { get; } //er det godt at Event sørger for member management?
 
-        public void AddMemberToEvent(IMember member);
-        public void RemoveMemberFromEvent(IMember member);
-        public bool MemberExist(IMember member);
+        void AddMemberToEvent(IMember member);
+        void RemoveMemberFromEvent(IMember member);
+        bool MemberExist(IMember member);
 
+        bool IsUpcoming { get; }
+        bool IsActive { get; }
+        bool IsOld { get; }
 
-
+        string ToString();
 
     }
 }
