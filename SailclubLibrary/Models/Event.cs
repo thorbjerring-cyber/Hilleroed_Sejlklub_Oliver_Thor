@@ -9,7 +9,7 @@ namespace SailclubLibrary.Models
     public class Event : IEvent //hører en event til i models? går vi ud fra
     {
 
-        List<IMember> _RegisteredMembers;
+        List<IMember> _registeredMembers;
         public Event(string name, string description, string location, int startMonth, int startDay, int startHour, int timeSpanInHours, int timeSpanInMinutes)
         {
             Name = name;
@@ -20,14 +20,14 @@ namespace SailclubLibrary.Models
             //giver fejl hvis tider der ikke er i dato format er givet. f.eks. 25 timer
 
             TimeEnd = TimeStart.AddHours(timeSpanInHours);
-            TimeEnd = TimeStart.AddMinutes(timeSpanInMinutes);
+            TimeEnd = TimeEnd.AddMinutes(timeSpanInMinutes);
             //en lidt smartere måde at gøre det på end i booking
             //DateTime klassen er en struct 
             //A struct is a value type that holds its data directly in the instance,
             //rather than through a reference to an object on the heap. When you assign ...
             //derfor kan man side TimeEnd = TimeStart
 
-            _RegisteredMembers = new List<IMember>();
+            _registeredMembers = new List<IMember>();
         }
         public string Name { get; set ; }
         public string Description { get; set; }
@@ -37,23 +37,23 @@ namespace SailclubLibrary.Models
 
         public List<IMember> RegisteredMembers
         {
-            get { return _RegisteredMembers; }
+            get { return _registeredMembers; }
         }
 
         public void AddMemberToEvent(IMember member)
         {
             if (MemberExist(member) == false)
             {
-                _RegisteredMembers.Add(member);
+                _registeredMembers.Add(member);
             }
         }
         public void RemoveMemberFromEvent(IMember member)
         {
-            _RegisteredMembers.Remove(member);
+            _registeredMembers.Remove(member);
         }
         public bool MemberExist(IMember member)
         {
-            foreach (IMember existingMember in _RegisteredMembers)
+            foreach (IMember existingMember in _registeredMembers)
             {
                 if (existingMember.Mobile == member.Mobile)
                 {
@@ -66,7 +66,7 @@ namespace SailclubLibrary.Models
         private string MemberNames()
         {
             string membersString = "";
-            foreach (IMember member in _RegisteredMembers)
+            foreach (IMember member in _registeredMembers)
             {
                 membersString = membersString + member.Name +", ";
             }

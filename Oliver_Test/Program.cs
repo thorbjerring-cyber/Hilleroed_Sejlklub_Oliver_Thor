@@ -13,9 +13,15 @@ IMember m3 = new Member("Signe", "36101939", "Signuup@gmail.com", "Roskilde", "E
 
 //skabelse, både
 
-IBoat b1 = new Boat("Vilma", "Skoda", "2002", "2313", BoatType.Tera, "23m2");
-IBoat b2 = new Boat("Margit", "BoatMW", "2005", "4195", BoatType.KeelBoat, "32m2");
-IBoat b3 = new Boat("Lars", "Zen", "2007", "9515", BoatType.LaserDinghy, "12m2");
+BoatCatalog bc1 = new BoatCatalog();
+
+BoatType optimist = bc1.GetBoatType("Optimist");
+BoatType Laser = bc1.GetBoatType("Laser");
+BoatType Snipe = bc1.GetBoatType("Snipe");
+
+IBoat b1 = new SailBoat("Vilma", "Skoda", "2002", optimist,"123" );
+IBoat b2 = new SailBoat("Margit", "BoatMW", "2005", Laser, "3213");
+IBoat b3 = new SailBoat("Lars", "Zen", "2007",  Snipe, "834298");
 
 //test af properties på member
 
@@ -165,7 +171,7 @@ Console.WriteLine("nye båd");
 Console.WriteLine(b2);
 
 //br1.UpdateBoat(b1, new Boat("Nem","blabla","123","123",BoatType.OptimistDinghy,"2323"));
-br1.UpdateBoat(b1, new Boat("Nem", "blabla", "123", "123", BoatType.OptimistDinghy, "2323"));
+br1.UpdateBoat(b1, new SailBoat("Nem", "blabla", "123", optimist, "2323"));
 
 Console.WriteLine("alle både. ");
 br1.PrintAllBoats();
