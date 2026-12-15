@@ -115,7 +115,10 @@ namespace SailclubLibrary.Menu
                         foreach (BoatType boatType in _boatCatalogue.GetAllBoatTypes())
                         {
                             Console.WriteLine(boatType.Name);
-                            Console.WriteLine(boatType.Size);
+                            Console.WriteLine(boatType.Length);
+                            Console.WriteLine(boatType.Width);
+                            Console.WriteLine(boatType.Height);
+                            Console.WriteLine(boatType.Weight);
                             Console.WriteLine();
                         }
                         Console.ReadLine();

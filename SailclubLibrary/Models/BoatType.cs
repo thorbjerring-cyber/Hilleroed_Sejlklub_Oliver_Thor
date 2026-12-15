@@ -8,16 +8,22 @@ namespace SailclubLibrary.Models
     {
         public string Name { get; set; }
 
-        public string Size { get; set; }
+        public double Length { get; set; }
+        public double Width { get; set; }
+        public double Height { get; set; }
+        public double Weight { get; set; }
 
-        public BoatType(string name, string size)
+        public BoatType(string name, double length, double width, double height, double weight)
         {
             Name = name;
-            Size = size;
+            Length = length;
+            Width = width;
+            Height = height;
+            Weight = weight;
         }
         public override string ToString()
         {
-            return $"Name: {Name}, Size: {Size}";
+            return $"Name: {Name}, Length: {Length}, Width {Width}, Height: {Height}, Weight {Weight}";
         }
     }
 }
