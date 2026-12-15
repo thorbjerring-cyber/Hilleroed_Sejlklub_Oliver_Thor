@@ -6,8 +6,8 @@ namespace SailclubLibrary.Exceptions
 {
     public class EventDescriptionExist: Exception
     {
-        public EventDescriptionExist(string message):base(message)
-        {         
-        }
+        #region Constructor
+        public EventDescriptionExist(string message):base(message) {}
+        #endregion
     }
 }

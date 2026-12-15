@@ -6,9 +6,8 @@ namespace SailclubLibrary.Exceptions
 {
     internal class MemberMobileExist : Exception
     {
-        public MemberMobileExist(string message):base(message)
-        {
-            
-        }
+        #region Constructor
+        public MemberMobileExist(string message):base(message) {}
+        #endregion
     }
 }

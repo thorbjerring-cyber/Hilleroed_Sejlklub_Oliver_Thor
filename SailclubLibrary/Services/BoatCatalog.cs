@@ -6,8 +6,10 @@ namespace SailclubLibrary.Services
 {
     public class BoatCatalog
     {
+        #region Instance Fields
         private List<BoatType> _boatTypes;
-
+        #endregion
+        #region Constructor
         public BoatCatalog()
         {
             _boatTypes = new List<BoatType>();
@@ -18,7 +20,8 @@ namespace SailclubLibrary.Services
             AddBoatType(new BoatType("Snipe", 4.72, 1.52, 6.5, 172.8));
             AddBoatType(new BoatType("Long-Keeled-Motorsailer", 9.5, 3.2, 13, 5500));
         }
-
+        #endregion
+        #region Methods
         public void AddBoatType(BoatType boatType)
         {
             _boatTypes.Add(boatType);
@@ -28,7 +31,7 @@ namespace SailclubLibrary.Services
         {
             foreach (BoatType boatType in _boatTypes)
             {
-                if (boatType.Name == name)
+                if (boatType.Name.ToLower() == name.ToLower())
                 {
                     return boatType;
                 }
@@ -40,6 +43,6 @@ namespace SailclubLibrary.Services
         {
             return new List<BoatType>(_boatTypes);
         }
-
+        #endregion
     }
 }

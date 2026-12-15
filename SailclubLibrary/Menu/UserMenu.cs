@@ -17,6 +17,7 @@ namespace SailclubLibrary.Menu
         private static string mainMenuChoices = "\t1.Show members, boats and bookings\n\t2.Add member\n\t3.Add boat\n\t4.Create Booking\n\t5.Show boatcatalogue\tQ.Afslut\n\n\tChoose:";
 
         private IBoatRepository _boatRepository = new BoatRepository();
+
         private IMemberRepository _memberRepository = new MemberRepository();
         private IBookingRepository _bookingRepository = new BookingRepository();
         private BoatCatalog _boatCatalogue = new BoatCatalog();

@@ -8,8 +8,10 @@ namespace SailclubLibrary.Models
 {
     public class Event : IEvent //hører en event til i models? går vi ud fra
     {
-
+        #region Instance Fields
         List<IMember> _registeredMembers;
+        #endregion
+        #region Constructor
         public Event(string name, string description, string location, int startMonth, int startDay, int startHour, int timeSpanInHours, int timeSpanInMinutes)
         {
             Name = name;
@@ -29,6 +31,8 @@ namespace SailclubLibrary.Models
 
             _registeredMembers = new List<IMember>();
         }
+        #endregion
+        #region Properties
         public string Name { get; set ; }
         public string Description { get; set; }
         public string Location { get; set ; }
@@ -77,6 +81,8 @@ namespace SailclubLibrary.Models
                 return false;
             }
         }
+        #endregion
+        #region Methods
         public void AddMemberToEvent(IMember member)
         {
             if (MemberExist(member) == false)
@@ -114,7 +120,7 @@ namespace SailclubLibrary.Models
         {
             return $"Name : {Name}, Description : {Description}, Location : {Location}, Date start : {TimeStart}, Date end : {TimeEnd} Members : {MemberNames()} IsUpcoming : {IsUpcoming}, IsActive : {IsActive}, IsOld : {IsOld}, ";
         }
-
+        #endregion
 
     }
 }

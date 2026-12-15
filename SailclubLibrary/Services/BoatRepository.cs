@@ -9,12 +9,12 @@ namespace SailclubLibrary.Services
 {
     public class BoatRepository : IBoatRepository
     {
-        #region instance fields
+        #region Instance Fields
         private List<IBoat> _boatList;
 
         #endregion
 
-        #region constructor
+        #region Constructor
         public BoatRepository()
         {
             _boatList = new List<IBoat>();
@@ -22,13 +22,13 @@ namespace SailclubLibrary.Services
 
         #endregion
 
-        #region properties
+        #region Properties
 
         public int Count { get { return _boatList.Count; } }
 
         #endregion
 
-        #region methods
+        #region Methods
 
         public void AddBoat(IBoat boat)
         {

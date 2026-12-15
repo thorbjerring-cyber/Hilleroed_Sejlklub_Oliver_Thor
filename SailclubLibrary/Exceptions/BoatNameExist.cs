@@ -6,9 +6,8 @@ namespace SailclubLibrary.Exceptions
 {
     public class BoatNameExist : Exception
     {
-        public BoatNameExist(string message):base(message)
-        {
-            
-        }
+        #region Constructor
+        public BoatNameExist(string message):base(message) {}
+        #endregion
     }
 }

@@ -6,11 +6,11 @@ namespace SailclubLibrary.Interfaces
 {
     public interface IBoatRepository
     {
-        #region properties
+        #region Properties
         int Count { get; }
         #endregion
 
-        #region methods
+        #region Methods
         List<IBoat> GetAll();
         void AddBoat(IBoat boat);
         IBoat GetBoatBySailNumber(string sailNumber);

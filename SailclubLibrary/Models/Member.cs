@@ -7,9 +7,11 @@ namespace SailclubLibrary.Models
 {
     public class Member : IMember
     {
+        #region Instance Fields
         private static int counter = 1;
+        #endregion
 
-        #region properties
+        #region Properties
         public string Name { get; set; }
 
         public int Id { get; }
@@ -22,7 +24,7 @@ namespace SailclubLibrary.Models
 
         #endregion
 
-        #region constructor
+        #region Constructor
         public Member(string name, string mobile, string mail, string city, string boatSpace)
         {
             Name = name;
@@ -36,7 +38,7 @@ namespace SailclubLibrary.Models
 
         #endregion
 
-        #region methods
+        #region Methods
         public override string ToString()
         {
             return $"Id: {Id} Amount of bookings {AmountOfBookings} Name: {Name} Mobile: {Mobile} Mail: {Mail} City: {City} Boat Space: {BoatSpace} ";

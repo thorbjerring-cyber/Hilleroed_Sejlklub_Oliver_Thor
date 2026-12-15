@@ -6,7 +6,7 @@ namespace SailclubLibrary.Interfaces
 {
     public interface IMember
     {
-        #region properties
+        #region Properties
         string Name { get; set; }
         int Id { get; }
         string Mobile { get; set; }
@@ -19,7 +19,7 @@ namespace SailclubLibrary.Interfaces
 
         #endregion
 
-        #region methods
+        #region Methods
         string ToString();
         #endregion
     }

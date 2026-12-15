@@ -7,11 +7,11 @@ namespace SailclubLibrary.Services
 {
     public class MemberRepository : IMemberRepository
     {
-        #region instance fields
+        #region Instance Fields
         private Dictionary<string,IMember> _memberDictionary;
         #endregion
 
-        #region constructor
+        #region Constructor
         public MemberRepository()
         {
             _memberDictionary = new Dictionary<string, IMember>();
@@ -19,14 +19,14 @@ namespace SailclubLibrary.Services
 
         #endregion
 
-        #region properties
+        #region Properties
         public int Count
         {
             get{ return _memberDictionary.Count; }
         }
         #endregion
 
-        #region methods
+        #region Methods
 
         public void AddMember(IMember member)
         {

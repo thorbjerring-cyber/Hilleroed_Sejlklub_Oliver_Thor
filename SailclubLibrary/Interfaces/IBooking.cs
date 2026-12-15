@@ -6,7 +6,7 @@ namespace SailclubLibrary.Interfaces
 {
     public interface IBooking
     {
-        #region properties
+        #region Properties
         IMember Member { get; set; }
         IBoat Boat { get; set; }
 

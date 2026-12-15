@@ -7,6 +7,7 @@ namespace SailclubLibrary.Interfaces
 {
     public interface IEventRepository
     {
+        #region Methods
         bool EventExist(IEvent eventToBeChecked);
         void AddEvent(IEvent eventToBeAdded);
         void RemoveEvent(IEvent eventToBeRemoved);
@@ -18,6 +19,7 @@ namespace SailclubLibrary.Interfaces
         List<IEvent> GetActiveEvents();
 
         void PrintAllEvents();
+        #endregion
 
     }
 }

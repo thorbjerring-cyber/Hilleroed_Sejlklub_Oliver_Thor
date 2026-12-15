@@ -8,10 +8,11 @@ namespace SailclubLibrary.Models
 {
     public class Boat: IBoat
     {
+        #region Instance Fields
         private static int counter = 1;
         private List<BoatIssue> _issueList;
-
-        #region constructor
+        #endregion
+        #region Constructor
         public Boat(string boatName, string model, string buildYear, BoatType boatType)
         { 
             Id = counter++;
@@ -24,8 +25,7 @@ namespace SailclubLibrary.Models
             _issueList = new List<BoatIssue>();
         }
         #endregion
-
-        #region properties
+        #region Properties
         public string BoatName { get; set; }
         public int Id { get; set; }
         public BoatType TheBoatType { get; set; }
@@ -55,8 +55,7 @@ namespace SailclubLibrary.Models
 
 
         #endregion
-
-        #region methods
+        #region Methods
 
         public void AddIssue(string issueName, string issueDescription)
         {

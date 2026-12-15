@@ -8,15 +8,11 @@ namespace SailclubLibrary.Models
 {
     public class Booking : IBooking
     {
-
-
-      
-
+        #region Instance Fields
         private static int idCounter = 1;
+        #endregion
 
-
-
-        #region constructor
+        #region Constructor
         public Booking(IMember member, IBoat boat, string destination, int startDay, int startHour, int endDay, int endHour)
         {
             Member = member;
@@ -35,7 +31,7 @@ namespace SailclubLibrary.Models
 
         #endregion 
 
-        #region properties //nogle grasp kriterier kan komme ind over her
+        #region Properties //nogle grasp kriterier kan komme ind over her
         public int BookingId { get; }
         public IMember Member { get; set; }
         public IBoat Boat { get ; set ; }
@@ -94,7 +90,7 @@ namespace SailclubLibrary.Models
 
         #endregion  
 
-        #region methods
+        #region Methods
         public override string ToString()
         {
             return $"Id : {BookingId}, Concluded : {Concluded}, Member : {Member}, Boat {Boat}, Destination {Destination}, StartTime : {TimeStart}, EndTime : {TimeEnd}, IsActive : {IsActive}, IsExpired : {IsExpired}, IsUpcoming {IsUpcoming}, IsEnded : {IsEnded}";

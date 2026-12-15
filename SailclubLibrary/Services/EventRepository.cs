@@ -9,11 +9,16 @@ namespace SailclubLibrary.Services
 {
     public class EventRepository : IEventRepository
     {
+        #region Instance Fields
         List<IEvent> _eventList;
+        #endregion
+        #region Constructor
         public EventRepository()
         {
             _eventList = new List<IEvent>();
         }
+        #endregion
+        #region Methods
         public void AddEvent(IEvent eventToBeAdded)
         {
             if (EventExist(eventToBeAdded) != true)
@@ -97,5 +102,6 @@ namespace SailclubLibrary.Services
         {
             _eventList[_eventList.IndexOf(oldEvent)] = newEvent;
         }
+        #endregion
     }
 }

@@ -7,7 +7,10 @@ namespace SailclubLibrary.Models
 {
     public sealed class ClubInfo
     {
+        #region Instance Fields
         private static ClubInfo theInstance = null;
+        #endregion
+        #region Constructor
         private ClubInfo() 
         {
             Name = "Hillerødsejlklub";
@@ -20,6 +23,17 @@ namespace SailclubLibrary.Models
 
 
         }
+        #endregion
+        #region Properties
+        public string Name { get; set; }
+        public string About { get; set; }
+        public string Address { get; set; }
+        public string Email { get; set; }
+        public string ChairmanName { get; set; }
+        public string ChairmanMobile { get; set; }
+        public string FoundedYear { get; set; }
+        #endregion
+        #region Methods
         public static ClubInfo getInstance()
         {
             if (theInstance == null)
@@ -28,17 +42,10 @@ namespace SailclubLibrary.Models
             }
             return theInstance;
         }
-        public string Name { get; set; }
-        public string About { get; set; }
-        public string Address { get; set; }
-        public string Email { get; set; }
-        public string ChairmanName { get; set; }
-        public string ChairmanMobile { get; set; }
-        public string FoundedYear { get; set; }
-
         public override string ToString()
         {
             return $"Name: {Name}\n" + $"About: {About}\n" + $"Address: {Address}\n" + $"Email: {Email}\n" + $"Chairman name: {ChairmanName}\n" + $"Chairman mobile: {ChairmanMobile}\n" + $"Founded year: {FoundedYear}";
         }
+        #endregion
     }
 }

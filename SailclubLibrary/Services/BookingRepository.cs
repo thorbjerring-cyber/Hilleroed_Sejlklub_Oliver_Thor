@@ -7,12 +7,12 @@ namespace SailclubLibrary.Services
 {
     public class BookingRepository : IBookingRepository
     {
-        #region instance fields
+        #region Instance Fields
         private List<IBooking> _bookingList;
         #endregion
 
 
-        #region constructor
+        #region Constructor
         public BookingRepository()
         {
             _bookingList = new List<IBooking>();
@@ -20,7 +20,7 @@ namespace SailclubLibrary.Services
         #endregion
 
 
-        #region methods
+        #region Methods
 
         public void AddBooking(IBooking booking)
         {
