@@ -9,14 +9,17 @@ using System.IO.MemoryMappedFiles;
 using System.Net.WebSockets;
 
 
+
 namespace SailclubLibrary.Menu
 {
     public class UserMenu
     {
-        private static string mainMenuChoices = "\t1.Vis medlemmer og både\n\t2.Tilføj medlem\n\t3.Tilføj båd\n\t4. e\n\t5.Create order\n\tQ.Afslut\n\n\tIndtast valg:";
+        private static string mainMenuChoices = "\t1.Show members, boats and bookings\n\t2.Add member\n\t3.Add boat\n\t4.Create Booking\n\t5.Show boatcatalogue\tQ.Afslut\n\n\tChoose:";
 
         private IBoatRepository _boatRepository = new BoatRepository();
         private IMemberRepository _memberRepository = new MemberRepository();
+        private IBookingRepository _bookingRepository = new BookingRepository();
+        private BoatCatalog _boatCatalogue = new BoatCatalog();
 
         private BoatCatalog _boatCatalog = new BoatCatalog();
         private static string ReadChoice(string choices)
@@ -42,6 +45,10 @@ namespace SailclubLibrary.Menu
                         Console.WriteLine();
                         Console.WriteLine("Boats");
                         _boatRepository.PrintAllBoats();
+                        Console.WriteLine();
+                        Console.WriteLine();
+                        Console.WriteLine("Bookings");
+                        _bookingRepository.PrintAll();
                         Console.ReadLine();
 
                         break;
@@ -79,13 +86,39 @@ namespace SailclubLibrary.Menu
                         _boatRepository.AddBoat(boat);
                         Console.ReadLine();
                         break;
-                    case "4":
+                    case "4": // går ud fra at bruger altid skriver tal
+                        Console.WriteLine("Type member mobile");
                         string bmMobile = Console.ReadLine();
+                        Console.WriteLine("Type boat name");
+                        string bName = Console.ReadLine();
+                        Console.WriteLine("Type destination");
+                        string bDestination = Console.ReadLine();
+                        Console.WriteLine("Type start date");
+                        int bStartDay = Int32.Parse(Console.ReadLine());
+                        Console.WriteLine("Type start end date");
+                        int bEndDay = Int32.Parse(Console.ReadLine());
+                        Console.WriteLine("Type start hour");
+                        int bStartHour = Int32.Parse(Console.ReadLine());
+                        Console.WriteLine("Type end hour");
+                        int bEndHour = Int32.Parse(Console.ReadLine());
 
-                        //IBooking booking = new Booking(_memberRepository.GetMemberByMobile(bmMobile), )
+
+                        IBooking booking = new Booking(_memberRepository.GetMemberByMobile(bmMobile), _boatRepository.GetBoatByBoatName(bName), "syd", bStartDay, bStartHour, bEndDay, bEndHour);
+                        Console.WriteLine();
+                        Console.WriteLine(booking);
+                        _bookingRepository.AddBooking(booking);
+                        Console.ReadLine();
+
 
                         break;
                     case "5":
+                        foreach (BoatType boatType in _boatCatalogue.GetAllBoatTypes())
+                        {
+                            Console.WriteLine(boatType.Name);
+                            Console.WriteLine(boatType.Size);
+                            Console.WriteLine();
+                        }
+                        Console.ReadLine();
 
                         break;
                     default:
