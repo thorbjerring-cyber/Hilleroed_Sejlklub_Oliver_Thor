@@ -1,24 +1,19 @@
-﻿using SailclubLibrary.Services;
+﻿using SailclubLibrary.Data;
+using SailclubLibrary.Interfaces;
+using SailclubLibrary.Models;
+using SailclubLibrary.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using SailclubLibrary.Interfaces;
-using SailclubLibrary.Models;
-using System.Threading.Channels;
-using System.IO.MemoryMappedFiles;
-using System.Net.WebSockets;
 
+namespace ConsoleMenu;
 
-
-namespace SailclubLibrary.Menu
-{
     public class UserMenu
     {
         private static string mainMenuChoices = "\t1.Show members, boats and bookings\n\t2.Add member\n\t3.Add boat\n\t4.Create Booking\n\t5.Show boatcatalogue\tQ.Afslut\n\n\tChoose:";
 
-        private IBoatRepository _boatRepository = new BoatRepository();
-
-        private IMemberRepository _memberRepository = new MemberRepository();
+        private IBoatRepository _boatRepository = new BoatRepository(ObjectData.BoatData());
+        private IMemberRepository _memberRepository = new MemberRepository(ObjectData.MemberData());
         private IBookingRepository _bookingRepository = new BookingRepository();
         private BoatCatalog _boatCatalogue = new BoatCatalog();
 
@@ -140,4 +135,3 @@ namespace SailclubLibrary.Menu
 
     }
 
-}

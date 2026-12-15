@@ -19,7 +19,10 @@ namespace SailclubLibrary.Services
         {
             _boatList = new List<IBoat>();
         }
-
+        public BoatRepository( List<IBoat> boatListData)
+        {
+            _boatList = boatListData;
+        }
         #endregion
 
         #region Properties

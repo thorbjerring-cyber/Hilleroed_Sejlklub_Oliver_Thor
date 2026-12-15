@@ -17,6 +17,10 @@ namespace SailclubLibrary.Services
         {
             _bookingList = new List<IBooking>();
         }
+        public BookingRepository(List<IBooking> bookingListData)
+        {
+            _bookingList = bookingListData;
+        }
         #endregion
 
 
@@ -66,7 +70,7 @@ namespace SailclubLibrary.Services
             List<IBooking> bookingsWithBoat = new List<IBooking>();
             foreach (IBooking booking in _bookingList)
             {
-                if (booking.Boat == boat)
+                if (booking.Boat.BoatName == boat.BoatName)
                 {
                     bookingsWithBoat.Add(booking);
                 }
@@ -79,7 +83,7 @@ namespace SailclubLibrary.Services
             List<IBooking> bookingsWithMember = new List<IBooking>();
             foreach (IBooking booking in _bookingList)
             {
-                if (booking.Member == member)
+                if (booking.Member.Mobile == member.Mobile)
                 {
                     bookingsWithMember.Add(booking);
                 }
