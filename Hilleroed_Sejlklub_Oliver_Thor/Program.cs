@@ -3,6 +3,14 @@ using SailclubLibrary.Models;
 using SailclubLibrary.Services;
 Console.WriteLine("Hello, World!");
 
+Blog.getInstance().Author = "Poul Thor Oliver 3rd";
+Blog.getInstance().Description = "A blog about sailing that shares news, stories, tips, and experiences from the world of sailing." +
+    " It covers sailing events, competitions, boats, and life at sea, keeping sailing enthusiasts informed and inspired.";
+Blog.getInstance().PublishedDate = DateTime.Now;
+// Udskrive Blog
+Console.WriteLine(Blog.getInstance());
+
+
 // Opretter et katalog med bådtyper
 BoatCatalog catalog = new BoatCatalog();
 
@@ -58,3 +66,5 @@ Console.WriteLine("Tester remove metoden og fjerner McLovin");
 boatRepo.RemoveBoat(b3);
 Console.WriteLine("Udskriver den nye liste af både");
 boatRepo.PrintAllBoats();
+
+
