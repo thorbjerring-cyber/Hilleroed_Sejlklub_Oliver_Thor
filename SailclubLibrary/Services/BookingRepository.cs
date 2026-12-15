@@ -17,6 +17,10 @@ namespace SailclubLibrary.Services
         {
             _bookingList = new List<IBooking>();
         }
+        public BookingRepository(List<IBooking> bookingListData)
+        {
+            _bookingList = bookingListData;
+        }
         #endregion
 
 

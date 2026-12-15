@@ -16,7 +16,10 @@ namespace SailclubLibrary.Services
         {
             _memberDictionary = new Dictionary<string, IMember>();
         }
-
+        public MemberRepository(Dictionary<string, IMember> memberDictionaryData)
+        {
+            _memberDictionary = memberDictionaryData;
+        }
         #endregion
 
         #region properties

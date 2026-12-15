@@ -7,11 +7,11 @@ using SailclubLibrary.Models;
 
 namespace SailclubLibrary.Data
 {
-    public class ObjectData
+    public static class ObjectData
     {
-        BoatCatalog _boatTypeCatalogue = new BoatCatalog();
+        static BoatCatalog _boatTypeCatalogue = new BoatCatalog();
 
-        public List<IBoat> BoatData()
+        static public List<IBoat> BoatData()
         {
             // Opretter et katalog med bådtyper
             BoatCatalog catalog = new BoatCatalog();
@@ -37,7 +37,7 @@ namespace SailclubLibrary.Data
 
 
 
-            return null;
+            return _boats;
         }
 
 
