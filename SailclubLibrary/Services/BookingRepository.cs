@@ -61,7 +61,7 @@ namespace SailclubLibrary.Services
             return null;
         }
 
-        public List<IBooking> GetBookingsByBoat(IBoat boat)
+        public List<IBooking> GetBookingsByBoat(IBoat boat) //check navne?
         {
             List<IBooking> bookingsWithBoat = new List<IBooking>();
             foreach (IBooking booking in _bookingList)
@@ -74,7 +74,7 @@ namespace SailclubLibrary.Services
             return bookingsWithBoat;
         }
 
-        public List<IBooking> GetBookingsByMember(IMember member)
+        public List<IBooking> GetBookingsByMember(IMember member) //check mobil? mulige problemer med at sammenligne 2 objekter
         {
             List<IBooking> bookingsWithMember = new List<IBooking>();
             foreach (IBooking booking in _bookingList)

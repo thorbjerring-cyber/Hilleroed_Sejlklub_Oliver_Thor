@@ -13,6 +13,14 @@ namespace SailclubLibrary.Interfaces
         string Model { get; set; }
         string BuildYear { get; set; }
         int AmountOfBookings { get; set; }
+
+        void AddCommentToLog(string comment);
+        void AddIssue(string issueName, string issueDescription);
+        void FixIssue(string issueName);
+        void Printlog();
+        bool isBottomPainted { get; set; }
+
+        string MaintenanceLog { get; }
         #endregion
 
         #region methods

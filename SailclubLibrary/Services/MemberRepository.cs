@@ -30,7 +30,7 @@ namespace SailclubLibrary.Services
 
         public void AddMember(IMember member)
         {
-            if (GetMemberByMobile != null)
+            if (GetMemberByMobile(member.Mobile) == null)
             {
                 _memberDictionary.Add(member.Mobile, member);
             }
@@ -52,11 +52,6 @@ namespace SailclubLibrary.Services
                 
             }
             return null;
-        }
-
-        public List<IMember> GetMembersWithMostBookings()
-        {
-            throw new NotImplementedException();
         }
 
         public void PrintAllMembers()
