@@ -227,3 +227,22 @@ e1.AddMemberToEvent(m1);
 e1.AddMemberToEvent(m2);
 
 Console.WriteLine(e1);
+
+// test af kommentar på både
+
+Console.WriteLine();
+Console.WriteLine();
+
+b1.AddCommentToLog("hejsa med digsa"); //kommentare bliver logger nuværende tidspunkt hver gang addcommenttolog bliver kaldt
+b1.AddCommentToLog("anden besked");     //problemet er at alle metodekaldene bliver kaldt på samme tid fordi det er baseret på hvor hurtigt koden kan blive udført af computeren. 
+
+b1.Printlog();
+
+// test af issue og maintenancelog og add issue
+
+b1.AddIssue("Knækket roar", "roar er knækket og kræver helt ny erstatning");
+
+b1.AddIssue("Mug på styrbor", "Mug er over alt og kræver mugfjerner");
+b1.FixIssue("Mug på styrbor");
+
+b1.Printlog();
