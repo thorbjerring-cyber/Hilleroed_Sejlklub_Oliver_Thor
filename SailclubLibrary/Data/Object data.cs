@@ -9,7 +9,10 @@ namespace SailclubLibrary.Data
 {
     public static class ObjectData
     {
+        #region Instance Fields
         static BoatCatalog _boatTypeCatalogue = new BoatCatalog();
+        #endregion
+        #region Methods
 
         static public List<IBoat> BoatData()
         {
@@ -65,9 +68,6 @@ namespace SailclubLibrary.Data
             return _members;
             
         }
-
-
-            
-
+        #endregion
     }
 }
