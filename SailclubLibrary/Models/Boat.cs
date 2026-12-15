@@ -33,7 +33,10 @@ namespace SailclubLibrary.Models
         public string BuildYear { get; set; }
         public int AmountOfBookings { get ; set ; }
         public string Name { get { return TheBoatType.Name; } }
-        public string Size { get { return TheBoatType.Size; } }
+        public double Length { get { return TheBoatType.Length; } }
+        public double Width { get { return TheBoatType.Width; } }
+        public double SHeight { get { return TheBoatType.Height; } }
+        public double Weigth { get { return TheBoatType.Weight; } }
 
         public string MaintenanceLog
         {
