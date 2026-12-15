@@ -130,6 +130,18 @@ namespace SailclubLibrary.Services
             }
             return toBeReturned;
         }
+
+        public IBoat GetBoatByBoatName(string name)
+        {
+            foreach (IBoat boat in _boatList)
+            {
+                if (boat.BoatName == name)
+                {
+                    return boat;
+                }
+            }
+            return null;
+        }
         #endregion
     }
 }

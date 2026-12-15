@@ -14,6 +14,8 @@ namespace SailclubLibrary.Interfaces
         List<IBoat> GetAll();
         void AddBoat(IBoat boat);
         IBoat GetBoatBySailNumber(string sailNumber);
+
+        IBoat GetBoatByBoatName(string name);
         void RemoveBoat(IBoat boat);
         void PrintAllBoats();
 

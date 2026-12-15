@@ -1,1 +1,4 @@
-﻿Console.WriteLine("hej");
+﻿using SailclubLibrary.Menu;
+
+UserMenu menu = new UserMenu();
+menu.ShowMenu();
