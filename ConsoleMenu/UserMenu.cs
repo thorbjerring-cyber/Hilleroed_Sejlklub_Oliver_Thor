@@ -1,4 +1,5 @@
 ﻿using SailclubLibrary.Data;
+using SailclubLibrary.Exceptions;
 using SailclubLibrary.Interfaces;
 using SailclubLibrary.Models;
 using SailclubLibrary.Services;
@@ -78,11 +79,18 @@ namespace ConsoleMenu;
                         string bBuildYear = Console.ReadLine();
                         Console.WriteLine("Type boat type");
                         string bBoatType = Console.ReadLine().ToLower();
-
+                        
                         IBoat boat = new Boat(bBoatName, bModel, bBuildYear, _boatCatalog.GetBoatType(bBoatType));
                         Console.WriteLine();
                         Console.WriteLine(boat);
+                    try
+                    {
                         _boatRepository.AddBoat(boat);
+                    }
+                        catch (BoatNameExist e)
+                    {
+                        Console.WriteLine(e.Message);
+                    }
                         Console.ReadLine();
                         break;
                     case "4": // går ud fra at bruger altid skriver tal
